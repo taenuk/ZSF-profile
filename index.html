@@ -235,6 +235,11 @@ textarea.text.lyr-area{min-height:180px;resize:vertical;font-family:"JetBrains M
 .stage-bar .range-row{flex:1;min-width:60px}
 .iconbtn{flex:none;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:var(--accent);color:#fff;cursor:pointer;transition:background .15s}
 .iconbtn:disabled{opacity:.45;cursor:not-allowed}
+.vol{display:flex;align-items:center;gap:4px;flex:none}
+.stage-bar .vol .range-row{flex:none;width:84px}
+.vol-btn{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--ink-2);cursor:pointer}
+.vol-btn .vx,.vol[data-lv="0"] .v1,.vol[data-lv="0"] .v2,.vol[data-lv="1"] .v2{display:none}
+.vol[data-lv="0"] .vx{display:inline}
 .time{font-size:13.5px;font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink-2)}
 .hint{font-size:13px;line-height:1.6;text-align:center;color:var(--ink)}
 
@@ -249,6 +254,7 @@ textarea.text.lyr-area{min-height:180px;resize:vertical;font-family:"JetBrains M
   .save-btn:not(:disabled):hover{background:var(--accent-hover)}
   .copy-btn:not(:disabled):hover{background:#193268}
   #cancelBtn:hover{background:var(--fill-2)}
+  .vol-btn:hover{color:var(--ink);background:var(--fill-2)}
   .iconbtn:not(:disabled):hover{background:var(--accent-hover)}
 }
 
@@ -287,6 +293,10 @@ body:not(.rt-rec) #muteRow{display:none!important}
   .stage{order:1;flex:none;position:sticky;top:0;z-index:20;gap:10px;padding:12px;overflow:visible}
   .stage::after{display:none}
   .canvas-container,.stage-bar,.hint{width:100%}
+  .stage-bar{flex-wrap:wrap;gap:4px 12px}
+  .stage-bar>.range-row{flex:1 1 40%}
+  .vol{flex:1;gap:8px;padding-left:2px}
+  .stage-bar .vol .range-row{flex:1;width:auto}
   .canvas-container{border-radius:var(--r-m);box-shadow:0 10px 26px -12px rgba(0,0,0,.7)}
   .hint{font-size:12px;line-height:1.5}
   .editor{order:2;width:100%;overflow:visible;padding:20px 20px 48px}
@@ -530,6 +540,12 @@ body:not(.rt-rec) #muteRow{display:none!important}
     </button>
     <div class="range-row"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="재생 위치" style="--val: 0%;"></div>
     <span class="time" id="time">0:00 / 0:00</span>
+    <div class="vol">
+      <button type="button" class="vol-btn" id="volBtn" aria-label="소리 끄기" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6.500 9H3v6h3.500L11 19z" fill="currentColor"></path><path class="v1" d="M15 9.500a3.500 3.500 0 0 1 0 5"></path><path class="v2" d="M17.800 6.700a7.500 7.500 0 0 1 0 10.600"></path><path class="vx" d="m15.500 9.500 5 5m0-5-5 5"></path></svg>
+      </button>
+      <div class="range-row"><input type="range" id="fVol" min="0" max="100" value="40" aria-label="소리 크기" style="--val: 40%;"></div>
+    </div>
     <button class="mini-btn" id="audRemove" style="align-self:center">오디오 제거</button>
   </div>
   <p class="hint">*미리보기 화면에 파일을 <b>끌어다 놓아도</b> 적용됩니다♡<br>(드래그로 이미지 위치 조정 가능해요!)</p>
@@ -2267,12 +2283,23 @@ function render(now,ov){
 }
 
 /* ---------- audio ---------- */
+const VOL={v:40,off:false};
+try{ const o=JSON.parse(localStorage.getItem('zsf-vol')); if(o&&o.v>=0&&o.v<=100){ VOL.v=+o.v; VOL.off=!!o.off; } }catch(e){}
+function saveVol(){ try{ localStorage.setItem('zsf-vol',JSON.stringify(VOL)); }catch(e){} }
+function applyVol(now){
+  const v=VOL.off?0:VOL.v, el=$('fVol'), b=$('volBtn');
+  el.value=v; el.style.setProperty('--val',v+'%'); b.closest('.vol').dataset.lv=v===0?0:v<50?1:2;
+  b.setAttribute('aria-pressed',String(v===0)); b.setAttribute('aria-label',v===0?'소리 켜기':'소리 끄기');
+  if(!monitorGain || (rec&&S.mute)) return;
+  const g=Math.pow(v/100,2);  /* 귀에 자연스럽게 들리도록 제곱 곡선 */
+  if(now||!P.playing){ monitorGain.gain.cancelScheduledValues(0); monitorGain.gain.value=g; } else monitorGain.gain.setTargetAtTime(g,actx.currentTime,0.02);
+}
 function ensureAudioCtx(){
   if(actx) return;
   actx=new (window.AudioContext||window.webkitAudioContext)();
   analyser=actx.createAnalyser(); analyser.fftSize=2048; analyser.smoothingTimeConstant=0.75;
   monitorGain=actx.createGain(); recDest=actx.createMediaStreamDestination();
-  analyser.connect(monitorGain); monitorGain.connect(actx.destination);
+  analyser.connect(monitorGain); monitorGain.connect(actx.destination); applyVol(true);
   freq=new Uint8Array(analyser.frequencyBinCount); wave=new Uint8Array(analyser.fftSize);
 }
 function stopSrc(){ if(P.src){ const s=P.src; P.src=null; s.onended=null; try{ s.stop(); }catch(e){} s.disconnect(); } }
@@ -2770,7 +2797,7 @@ async function startRecord(){
   rec.onstop = async () => {
     stream.getVideoTracks().forEach(t => t.stop());
     const info = recInfo; rec = null; recInfo = null;
-    if (monitorGain) monitorGain.gain.value = 1;
+    applyVol(true);
     setRecUI(false);
 
     if (info.cancelled) {
@@ -2900,6 +2927,10 @@ $('fScan').addEventListener('change',e=>{ S.scan=e.target.checked; });
 $('fOsTitle').addEventListener('input',e=>{ S.osTitle=e.target.value; onText(); });
 $('fSpot').addEventListener('change',e=>{ S.spot=e.target.checked; });
 $('fSticks').addEventListener('change',e=>{ S.sticks=e.target.checked; bgStackKey=''; });
+/* 미리듣기 소리 크기 : 스피커로 나가는 소리만 바뀌고 저장되는 영상 소리는 그대로 */
+$('fVol').addEventListener('input',e=>{ VOL.v=+e.target.value; VOL.off=VOL.v===0; applyVol(); saveVol(); });
+$('volBtn').addEventListener('click',()=>{ VOL.off=!VOL.off; if(!VOL.off&&VOL.v===0) VOL.v=40; applyVol(); saveVol(); });
+applyVol(true);
 $('fMute').addEventListener('change',e=>{ S.mute=e.target.checked; });
 $('fDur').addEventListener('change',e=>{ const v=parseTime(e.target.value); if(v>0){ S.fakeDur=v; e.target.value=fmt(v); } else e.target.value=fmt(S.fakeDur); });
 $('fPos').addEventListener('input',e=>{ S.fakePos=e.target.value/100; });
