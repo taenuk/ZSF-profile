@@ -90,10 +90,10 @@ textarea.text.lyr-area{min-height:180px;resize:vertical;font-family:"JetBrains M
 .seg button[aria-pressed="true"]{background:var(--raise);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
 
 /* 그림으로 고르는 칸 : 레이아웃 · 테두리 꾸밈 · 글꼴 */
-.seg[data-key="layout"],.seg[data-key="deco"],.seg.seg-font{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;background:none;border-radius:0}
-.seg[data-key="layout"] button,.seg[data-key="deco"] button,.seg.seg-font button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;border-radius:var(--r-m);background:var(--fill);font-size:13px}
-.seg[data-key="layout"] button[aria-pressed="true"],.seg[data-key="deco"] button[aria-pressed="true"],.seg.seg-font button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 0 0 0 2px var(--accent-line)}
-.seg[data-key="layout"] button::before,.seg[data-key="deco"] button::before{content:"";width:48px;height:30px;background:currentColor;-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat}
+.seg[data-key="layout"],.seg[data-key="deco"],.seg[data-key="viz"],.seg.seg-font{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0;background:none;border-radius:0}
+.seg[data-key="layout"] button,.seg[data-key="deco"] button,.seg[data-key="viz"] button,.seg.seg-font button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:84px;border-radius:var(--r-m);background:var(--fill);font-size:13px}
+.seg[data-key="layout"] button[aria-pressed="true"],.seg[data-key="deco"] button[aria-pressed="true"],.seg[data-key="viz"] button[aria-pressed="true"],.seg.seg-font button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-deep);box-shadow:inset 0 0 0 2px var(--accent-line)}
+.seg[data-key="layout"] button::before,.seg[data-key="deco"] button::before,.seg[data-key="viz"] button::before{content:"";width:48px;height:30px;background:currentColor;-webkit-mask:var(--pic) center/contain no-repeat;mask:var(--pic) center/contain no-repeat}
 .seg[data-key="layout"] [data-val="split"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='4' y='6' width='18' height='18' rx='3'/%3E%3Crect x='27' y='10' width='17' height='3' rx='1.5'/%3E%3Crect x='27' y='17' width='11' height='3' rx='1.5'/%3E%3C/svg%3E")}
 .seg[data-key="layout"] [data-val="center"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='16' y='1' width='16' height='16' rx='3'/%3E%3Crect x='14' y='20' width='20' height='3' rx='1.5'/%3E%3Crect x='18' y='26' width='12' height='3' rx='1.5'/%3E%3C/svg%3E")}
 .seg[data-key="layout"] [data-val="vinyl"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath fill-rule='evenodd' d='M14 4a11 11 0 1 0 0 22a11 11 0 1 0 0-22zm0 8a3 3 0 1 1 0 6a3 3 0 1 1 0-6z'/%3E%3Crect x='29' y='10' width='16' height='3' rx='1.5'/%3E%3Crect x='29' y='17' width='10' height='3' rx='1.5'/%3E%3C/svg%3E")}
@@ -121,6 +121,18 @@ textarea.text.lyr-area{min-height:180px;resize:vertical;font-family:"JetBrains M
 .seg[data-key="deco"] [data-val="neon"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='2' width='42' height='26' rx='7'/%3E%3Crect x='8' y='7' width='32' height='16' rx='3' opacity='.55'/%3E%3C/svg%3E")}
 .seg[data-key="deco"] [data-val="cam"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9V4q0-2 2-2h6M37 2h6q2 0 2 2v5M45 21v5q0 2-2 2h-6M11 28H5q-2 0-2-2v-5'/%3E%3Ccircle cx='24' cy='15' r='4' fill='%23000'/%3E%3C/svg%3E")}
 .seg[data-key="deco"] [data-val="ticket"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30' %3E%3Cpath fill-rule='evenodd' d='M3 3h27a3 3 0 0 0 6 0h9v8a4 4 0 0 0 0 8v8h-9a3 3 0 0 0-6 0H3v-8a4 4 0 0 0 0-8zM32 8h2v3h-2zm0 5.500h2v3h-2zm0 5.500h2v3h-2z'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="bars"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='5' y='11' width='3' height='8' rx='1.5'/%3E%3Crect x='10' y='7' width='3' height='16' rx='1.5'/%3E%3Crect x='15' y='3' width='3' height='24' rx='1.5'/%3E%3Crect x='20' y='8' width='3' height='14' rx='1.5'/%3E%3Crect x='25' y='5' width='3' height='20' rx='1.5'/%3E%3Crect x='30' y='1' width='3' height='28' rx='1.5'/%3E%3Crect x='35' y='6' width='3' height='18' rx='1.5'/%3E%3Crect x='40' y='10' width='3' height='10' rx='1.5'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="wave"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M3 15q5.250-20 10.500 0t10.500 0t10.500 0t10.500 0' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="peaks"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='3.2' y='12' width='2' height='6' rx='1.0' opacity='1.00'/%3E%3Crect x='6.8' y='10' width='2' height='10' rx='1.0' opacity='1.00'/%3E%3Crect x='10.4' y='6' width='2' height='18' rx='1.0' opacity='1.00'/%3E%3Crect x='14' y='3' width='2' height='24' rx='1.0' opacity='1.00'/%3E%3Crect x='17.6' y='8' width='2' height='14' rx='1.0' opacity='1.00'/%3E%3Crect x='21.2' y='5' width='2' height='20' rx='1.0' opacity='1.00'/%3E%3Crect x='24.8' y='1' width='2' height='28' rx='1.0' opacity='0.35'/%3E%3Crect x='28.4' y='4' width='2' height='22' rx='1.0' opacity='0.35'/%3E%3Crect x='32' y='9' width='2' height='12' rx='1.0' opacity='0.35'/%3E%3Crect x='35.6' y='6' width='2' height='18' rx='1.0' opacity='0.35'/%3E%3Crect x='39.2' y='10' width='2' height='10' rx='1.0' opacity='0.35'/%3E%3Crect x='42.8' y='12' width='2' height='6' rx='1.0' opacity='0.35'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="block"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='5' y='24' width='6' height='3.500'/%3E%3Crect x='5' y='19' width='6' height='3.500'/%3E%3Crect x='13' y='24' width='6' height='3.500'/%3E%3Crect x='13' y='19' width='6' height='3.500'/%3E%3Crect x='13' y='14' width='6' height='3.500'/%3E%3Crect x='13' y='9' width='6' height='3.500'/%3E%3Crect x='21' y='24' width='6' height='3.500'/%3E%3Crect x='21' y='19' width='6' height='3.500'/%3E%3Crect x='21' y='14' width='6' height='3.500'/%3E%3Crect x='21' y='9' width='6' height='3.500'/%3E%3Crect x='21' y='4' width='6' height='3.500'/%3E%3Crect x='29' y='24' width='6' height='3.500'/%3E%3Crect x='29' y='19' width='6' height='3.500'/%3E%3Crect x='29' y='14' width='6' height='3.500'/%3E%3Crect x='37' y='24' width='6' height='3.500'/%3E%3Crect x='37' y='19' width='6' height='3.500'/%3E%3Crect x='37' y='14' width='6' height='3.500'/%3E%3Crect x='37' y='9' width='6' height='3.500'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="pillar"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='4' y='18' width='5' height='10' rx='1'/%3E%3Crect x='11' y='10' width='5' height='18' rx='1'/%3E%3Crect x='18' y='2' width='5' height='26' rx='1'/%3E%3Crect x='25' y='13' width='5' height='15' rx='1'/%3E%3Crect x='32' y='6' width='5' height='22' rx='1'/%3E%3Crect x='39' y='16' width='5' height='12' rx='1'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="dots"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Ccircle cx='5' cy='15' r='1.6'/%3E%3Ccircle cx='12' cy='15' r='3'/%3E%3Ccircle cx='21' cy='15' r='4.8'/%3E%3Ccircle cx='31' cy='15' r='3.6'/%3E%3Ccircle cx='39' cy='15' r='2.4'/%3E%3Ccircle cx='45' cy='15' r='1.4'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="area"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M2 27C8 27 9 13 15 13s5 7 9 7 6-16 12-16 6 23 10 23z'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="ribbon"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M3 15q5.250-22 10.500 0t10.500 0t10.500 0t10.500 0' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 15q7-14 14 0t14 0t14 0' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' opacity='.6'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="pulse"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath d='M2 16h10l3-4 3 4h3l3-13 4 24 3-11h15' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="heart"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Cpath transform='translate(9 17) scale(0.75)' d='M0 6C-9 0-6-6-2.500-6-1-6 0-4.500 0-4.500S1-6 2.500-6C6-6 9 0 0 6z'/%3E%3Cpath transform='translate(24 14) scale(1.5)' d='M0 6C-9 0-6-6-2.500-6-1-6 0-4.500 0-4.500S1-6 2.500-6C6-6 9 0 0 6z'/%3E%3Cpath transform='translate(39 17) scale(0.9)' d='M0 6C-9 0-6-6-2.500-6-1-6 0-4.500 0-4.500S1-6 2.500-6C6-6 9 0 0 6z'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="rainbow"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Crect x='4.5' y='11' width='4' height='8' rx='2.0' opacity='1.00'/%3E%3Crect x='11.5' y='7' width='4' height='16' rx='2.0' opacity='0.85'/%3E%3Crect x='18.5' y='3' width='4' height='24' rx='2.0' opacity='0.70'/%3E%3Crect x='25.5' y='1' width='4' height='28' rx='2.0' opacity='0.55'/%3E%3Crect x='32.5' y='5' width='4' height='20' rx='2.0' opacity='0.40'/%3E%3Crect x='39.5' y='9' width='4' height='12' rx='2.0' opacity='0.30'/%3E%3C/svg%3E")}
+.seg[data-key="viz"] [data-val="none"]{--pic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 30'%3E%3Ccircle cx='24' cy='15' r='9' fill='none' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M18 21L30 9' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 
 .seg.seg-font button{min-height:74px;gap:6px}
 .f-sample{display:flex;align-items:center;height:24px;font-size:17px;font-weight:700;line-height:1;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
@@ -246,7 +258,7 @@ textarea.text.lyr-area{min-height:180px;resize:vertical;font-family:"JetBrains M
 @media (hover:hover){
   .seg button:hover{color:var(--ink)}
   .seg.mode-switch button[aria-pressed="true"]:hover{color:#fff}
-  .seg[data-key="layout"] button:not([aria-pressed="true"]):hover,.seg[data-key="deco"] button:not([aria-pressed="true"]):hover,.seg.seg-font button:not([aria-pressed="true"]):hover{background:var(--fill-2)}
+  .seg[data-key="layout"] button:not([aria-pressed="true"]):hover,.seg[data-key="deco"] button:not([aria-pressed="true"]):hover,.seg[data-key="viz"] button:not([aria-pressed="true"]):hover,.seg.seg-font button:not([aria-pressed="true"]):hover{background:var(--fill-2)}
   .file-dropzone:hover{border-color:var(--accent);background:var(--accent-soft)}
   .mini-btn:not(.on):hover{background:var(--fill-2);color:var(--ink)}
   .bg-ib:not(.on):not(:disabled):hover{color:var(--accent-deep)}
@@ -438,7 +450,7 @@ body:not(.rt-rec) #muteRow{display:none!important}
   <section class="panel-card">
     <div class="panel-card-title">✦ 움직임과 소리</div>
     <div class="field-group"><span class="label-sub">소리 시각화</span>
-      <div class="seg" data-key="viz"><button data-val="bars" aria-pressed="true">막대</button><button data-val="wave" aria-pressed="false">물결</button><button data-val="peaks" aria-pressed="false">전체 파형</button><button data-val="none" aria-pressed="false">끄기</button></div>
+      <div class="seg" data-key="viz"><button data-val="bars" aria-pressed="true">막대</button><button data-val="wave" aria-pressed="false">물결</button><button data-val="peaks" aria-pressed="false">전체 파형</button><button data-val="block" aria-pressed="false">블록</button><button data-val="pillar" aria-pressed="false">기둥</button><button data-val="dots" aria-pressed="false">점</button><button data-val="area" aria-pressed="false">능선</button><button data-val="ribbon" aria-pressed="false">겹물결</button><button data-val="pulse" aria-pressed="false">심전도</button><button data-val="heart" aria-pressed="false">하트</button><button data-val="rainbow" aria-pressed="false">무지개</button><button data-val="none" aria-pressed="false">끄기</button></div>
     </div>
     <label class="toggle-row"><input type="checkbox" id="fProg" checked=""><span class="sw-track"></span><span class="toggle-label">진행 바 &amp; 시간 표시</span></label>
     <label class="toggle-row"><input type="checkbox" id="fMotion" checked=""><span class="sw-track"></span><span class="toggle-label" id="motionLabel">은은한 커버 플로팅</span></label>
@@ -938,14 +950,17 @@ function drawHalf(T,o){
 function drawCircleArt(T,o){
   const a=o.lay.art, R=a.s/2, cx=a.x+R, cy=a.y+R+o.fy, R0=R+24, n=96;
   ctx.save(); ctx.translate(cx,cy); ctx.lineCap='round';
-  if(S.viz==='bars'||S.viz==='peaks'){
+  const ring=S.viz==='none'?'none':['wave','ribbon','area','pulse'].includes(S.viz)?'wave':S.viz==='peaks'?'peaks':'bars';
+  if(ring==='bars'||ring==='peaks'){
     ctx.lineWidth=6;
     for(let i=0;i<n;i++){ const k=i<n/2?i:n-1-i, A=-Math.PI/2+(i+0.5)*TAU/n; let v, col=c(T.acc);
-      if(S.viz==='peaks'){ const arr=peaks||fakePeaks; v=arr[Math.floor(i/n*arr.length)]; if((i+0.5)/n>o.pos) col=c(T.ink,0.2); }
+      if(ring==='peaks'){ const arr=peaks||fakePeaks; v=arr[Math.floor(i/n*arr.length)]; if((i+0.5)/n>o.pos) col=c(T.ink,0.2); }
       else if(o.live) v=barVal[k];
       else v=0.14+0.34*(0.5+0.5*Math.sin(o.ph*2+k*0.45))*(0.6+0.4*Math.sin(o.ph*3-k*0.21))+0.3*Math.pow(0.5+0.5*Math.sin(o.ph+k*0.16),3);
+      if(S.viz==='rainbow') col=c([(T.acc[0]+k/(n/2)*0.8)%1,0.82,T.dark?0.68:0.54]);
+      if(S.viz==='dots'||S.viz==='heart'){ const q=R0+16+v*40; ctx.fillStyle=col; if(S.viz==='dots'){ ctx.beginPath(); ctx.arc(Math.cos(A)*q,Math.sin(A)*q,3+v*5,0,TAU); ctx.fill(); } else if(i%4===0){ ctx.save(); ctx.translate(Math.cos(A)*q,Math.sin(A)*q); ctx.rotate(A+Math.PI/2); dHeartP(ctx,0,0,9+v*17); ctx.fill(); ctx.restore(); } continue; }
       const L=4+v*78; ctx.strokeStyle=col; line(Math.cos(A)*R0,Math.sin(A)*R0,Math.cos(A)*(R0+L),Math.sin(A)*(R0+L)); }
-  } else if(S.viz==='wave'){
+  } else if(ring==='wave'){
     ctx.lineWidth=5; ctx.strokeStyle=c(T.acc); ctx.beginPath();
     for(let i=0;i<=240;i++){ const u=i/240, A=-Math.PI/2+u*TAU; let v;
       if(o.live) v=(wave[Math.floor(u*1020)]-128)/128*2*Math.pow(Math.sin(Math.PI*u),0.6); else v=0.5*Math.sin(A*9+o.ph*2)*Math.sin(A*2+o.ph)+0.2*Math.sin(A*17-o.ph*3);
@@ -1265,6 +1280,67 @@ function vizPeaks(x,y,w,h,T,prog){
     ctx.fillStyle = (i+0.5)/n<=prog ? c(T.acc) : c(T.ink,0.18);
     rr(x+i*gap+(gap-bw)/2,mid-bh/2,bw,bh,bw/2); ctx.fill(); }
 }
+/* ---------- 추가 소리 시각화 : 블록 · 기둥 · 점 · 능선 · 겹물결 · 심전도 · 하트 · 무지개 ---------- */
+function vizLv(i,n,ph,live){
+  if(live) return barVal[i];
+  return 0.14+0.34*(0.5+0.5*Math.sin(ph*2+i*0.55))*(0.6+0.4*Math.sin(ph*3-i*0.21))+0.28*Math.pow(0.5+0.5*Math.sin(ph+i*0.13),3);
+}
+/* n칸의 소리를 m칸으로 묶기 */
+function vizGroup(m,n,ph,live){ return Array.from({length:m},(_,k)=>{ const a=Math.floor(k*n/m), b=Math.max(a+1,Math.floor((k+1)*n/m)); let s=0, mx=0; for(let i=a;i<b;i++){ const v=vizLv(i,n,ph,live); s+=v; mx=Math.max(mx,v); } return clamp((s/(b-a)+mx)/2,0,1); }); }
+const vizLight=T=>[T.acc[0],T.acc[1]*0.85,clamp(T.acc[2]+(T.dark?0.14:0.18),0,0.9)];
+function vizCurve(pts){ ctx.moveTo(pts[0][0],pts[0][1]); for(let i=1;i<pts.length-1;i++) ctx.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2); const e=pts[pts.length-1]; ctx.lineTo(e[0],e[1]); }
+const VIZ_MORE={
+  block(x,y,w,h,T,ph,live,n){
+    const m=Math.max(16,Math.round(w/30)), gap=w/m, bw=gap*0.74, rows=8, rh=h/rows, L=vizGroup(m,n,ph,live), lt=vizLight(T);
+    L.forEach((v,i)=>{ const on=Math.max(1,Math.round(Math.min(1,v*1.25)*rows)); for(let r=0;r<rows;r++){ ctx.fillStyle=r<on?c(r>=rows-2?lt:T.acc):c(T.ink,0.08); ctx.fillRect(x+i*gap+(gap-bw)/2,y+h-(r+1)*rh+1.5,bw,rh-3); } });
+  },
+  pillar(x,y,w,h,T,ph,live,n){
+    const m=Math.max(18,Math.round(w/24)), gap=w/m, bw=gap*0.66, L=vizGroup(m,n,ph,live), g=ctx.createLinearGradient(0,y,0,y+h);
+    g.addColorStop(0,c(vizLight(T))); g.addColorStop(1,c(T.acc,0.35)); ctx.fillStyle=g;
+    L.forEach((v,i)=>{ const bh=Math.max(6,Math.min(1,v*1.2)*h), r=Math.min(bw/2,7), bx=x+i*gap+(gap-bw)/2, by=y+h-bh; ctx.beginPath(); ctx.moveTo(bx,y+h); ctx.lineTo(bx,by+r); ctx.arcTo(bx,by,bx+r,by,r); ctx.arcTo(bx+bw,by,bx+bw,by+r,r); ctx.lineTo(bx+bw,y+h); ctx.closePath(); ctx.fill(); });
+  },
+  dots(x,y,w,h,T,ph,live,n){
+    const m=Math.max(18,Math.round(w/26)), gap=w/m, L=vizGroup(m,n,ph,live);
+    L.forEach((v,i)=>{ const r=Math.min(gap*0.46,h/2)*(0.2+0.8*Math.min(1,v*1.35)); ctx.fillStyle=c(T.acc,0.45+0.55*Math.min(1,v*1.5)); ctx.beginPath(); ctx.arc(x+(i+0.5)*gap,y+h/2,r,0,TAU); ctx.fill(); });
+  },
+  area(x,y,w,h,T,ph,live,n){
+    const m=22, L=vizGroup(m,n,ph,live), mk2=(k,o)=>[[x,y+h],...L.map((v,i)=>[x+(i+0.5)/m*w,y+h-Math.min(1,(k?L[Math.min(m-1,i+3)]:v)*o)*h*0.94]),[x+w,y+h]];
+    for(const [k,o,al] of [[1,0.95,0.3],[0,1.25,0.85]]){ const p=mk2(k,o), g=ctx.createLinearGradient(0,y,0,y+h); g.addColorStop(0,c(T.acc,al)); g.addColorStop(1,c(T.acc,al*0.12)); ctx.fillStyle=g; ctx.beginPath(); vizCurve(p); ctx.closePath(); ctx.fill();
+      if(!k){ ctx.strokeStyle=c(vizLight(T)); ctx.lineWidth=3.5; ctx.lineJoin='round'; ctx.beginPath(); vizCurve(p); ctx.stroke(); } }
+  },
+  ribbon(x,y,w,h,T,ph,live,n){
+    const L=vizGroup(3,n,ph,live), N=90, mid=y+h/2; ctx.lineJoin='round'; ctx.lineCap='round';
+    for(let k=4;k>=0;k--){ const amp=(0.25+0.75*Math.min(1,L[k%3]*(live?1.7:1.5)))*h/2*(1-k*0.13), pts=[];
+      for(let i=0;i<=N;i++){ const u=i/N; pts.push([x+u*w,mid+Math.sin(u*Math.PI*(3.2+k*0.55)+ph*2+k*0.75)*amp*Math.pow(Math.sin(Math.PI*u),1.2)]); }
+      ctx.strokeStyle=k?c(T.acc,0.62-k*0.12):c(vizLight(T)); ctx.lineWidth=k?3:4.5; ctx.beginPath(); vizCurve(pts); ctx.stroke(); }
+  },
+  pulse(x,y,w,h,T,ph,live,n){
+    const m=Math.max(4,Math.round(w/170)), L=vizGroup(m,n,ph,live), seg=w/m, mid=y+h*0.56, shape=[[0,0],[0.2,0],[0.27,-0.12],[0.34,0],[0.41,0],[0.45,0.16],[0.51,-1],[0.57,0.42],[0.62,0],[0.72,0],[0.8,-0.2],[0.88,0],[1,0]], pts=[];
+    L.forEach((v,i)=>{ const a=(0.3+0.7*Math.min(1,v*1.5))*h*0.54; shape.forEach(([u,q],j)=>{ if(i&&!j) return; pts.push([x+(i+u)*seg,mid+q*a]); }); });
+    const path=()=>{ ctx.beginPath(); pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); };
+    ctx.lineJoin='round'; ctx.lineCap='round'; ctx.strokeStyle=c(T.acc,0.42); ctx.lineWidth=3.5; path(); ctx.stroke();
+    const px=x+(S.motion?dxFrac(ph/TAU*decoCyc(4,live)):0.5)*w; let k=1; while(k<pts.length-1&&pts[k][0]<px) k++; const A=pts[k-1],B=pts[k], py=A[1]+(B[1]-A[1])*clamp((px-A[0])/Math.max(0.01,B[0]-A[0]),0,1);
+    const g=ctx.createLinearGradient(px-w*0.28,0,px,0); g.addColorStop(0,c(vizLight(T),0)); g.addColorStop(1,c(vizLight(T)));
+    ctx.save(); ctx.beginPath(); ctx.rect(px-w*0.28,y-h,w*0.28,h*3); ctx.clip(); ctx.strokeStyle=g; ctx.lineWidth=5; path(); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.shadowColor=c(T.acc); ctx.shadowBlur=20; ctx.fillStyle=c(vizLight(T)); ctx.beginPath(); ctx.arc(px,py,7,0,TAU); ctx.fill(); ctx.restore();
+  },
+  heart(x,y,w,h,T,ph,live,n){
+    const m=Math.max(9,Math.round(w/54)), gap=w/m, L=vizGroup(m,n,ph,live), lt=vizLight(T);
+    L.forEach((v,i)=>{ const q=Math.min(1,v*1.4), s=Math.min(gap*0.42,h*0.42)*(0.42+0.58*q); ctx.fillStyle=c(i%2?lt:T.acc,0.5+0.5*q); dHeartP(ctx,x+(i+0.5)*gap,y+h/2-q*h*0.14,s); ctx.fill(); });
+  },
+  rainbow(x,y,w,h,T,ph,live,n){
+    const m=Math.max(24,Math.round(w/17)), gap=w/m, bw=gap*0.52, L=vizGroup(m,n,ph,live), mid=y+h/2;
+    L.forEach((v,i)=>{ const bh=Math.max(bw,Math.min(1,v*1.2)*h); ctx.fillStyle=c([(T.acc[0]+i/m*0.8)%1,0.82,T.dark?0.68:0.54]); rr(x+i*gap+(gap-bw)/2,mid-bh/2,bw,bh,bw/2); ctx.fill(); });
+  }
+};
+/* 막대·물결·전체 파형은 원래 그림, 나머지는 위에서 */
+function drawViz(x,y,w,h,T,ph,live,n,pos){
+  if(S.viz==='bars') vizBars(x,y,w,h,T,ph,live,n);
+  else if(S.viz==='wave') vizWave(x,y,w,h,T,ph,live);
+  else if(S.viz==='peaks') vizPeaks(x,y,w,h,T,pos);
+  else if(VIZ_MORE[S.viz]){ ctx.save(); VIZ_MORE[S.viz](x,y,w,h,T,ph,live,n); ctx.restore(); }
+}
+
 function drawProg(x,y,w,T,pos,dur){
   ctx.fillStyle=c(T.ink,0.16); rr(x,y,w,5,2.5); ctx.fill();
   ctx.fillStyle=c(T.acc); rr(x,y,Math.max(5,w*pos),5,2.5); ctx.fill();
@@ -2061,9 +2137,7 @@ function drawBgInfo(T,g,st,lvl,live,t,pos,dur,ph){
       ctx.fillStyle = it.k==='title' ? c(T.ink) : it.k==='artist' ? c(T.ink,0.78) : c(T.ink,0.58);
       it.lines.forEach((ln,i)=>ctx.fillText(ln,g.x,y+i*it.size*1.16));
     } else if(it.k==='viz'){
-      if(S.viz==='bars') vizBars(vx,y,g.vw,it.h,T,ph,live,g.bars);
-      else if(S.viz==='wave') vizWave(vx,y,g.vw,it.h,T,ph,live);
-      else if(S.viz==='peaks') vizPeaks(vx,y,g.vw,it.h,T,pos);
+      drawViz(vx,y,g.vw,it.h,T,ph,live,g.bars,pos);
     } else if(it.k==='prog'){
       drawProg(vx,y,g.vw,T,pos,dur);
     } else if(it.k==='lyr'){
@@ -2263,9 +2337,7 @@ function render(now,ov){
       ctx.fillStyle = it.k==='title' ? c(T.ink) : it.k==='artist' ? c(T.ink,0.72) : c(T.ink,0.5);
       it.lines.forEach((ln,i)=>ctx.fillText(ln,tc.x,y+i*it.size*1.16));
     } else if(it.k==='viz'){
-      if(S.viz==='bars') vizBars(vx,y,vw,it.h,T,ph,live,tc.bars);
-      else if(S.viz==='wave') vizWave(vx,y,vw,it.h,T,ph,live);
-      else if(S.viz==='peaks') vizPeaks(vx,y,vw,it.h,T,pos);
+      drawViz(vx,y,vw,it.h,T,ph,live,tc.bars,pos);
     } else if(it.k==='prog'){
       drawProg(vx,y,vw,T,pos,dur);
     } else if(it.k==='ctl'){
